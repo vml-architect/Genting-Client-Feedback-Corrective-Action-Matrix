@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Corrective Action Matrix</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#18263b;font:14px/1.55 system-ui,Arial,sans-serif}main{max-width:1600px;margin:auto;padding:30px}header{border-bottom:1px solid #d5dce6;padding-bottom:20px}h1{font-size:28px;margin:6px 0}h2{font-size:17px;margin:0}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:#52647c}.muted{color:#64748b}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0}.stat,.panel{background:white;border:1px solid #dce2eb;border-radius:10px;padding:16px}.stat strong{display:block;font-size:30px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}input,select,button{font:inherit;border:1px solid #cbd5e1;border-radius:6px;padding:9px 12px;background:white;color:inherit}input{flex:1;min-width:180px}button{cursor:pointer;background:#233d60;color:white}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1150px;text-align:left}th{background:#233d60;color:white;font-size:12px;padding:12px;vertical-align:top}td{padding:13px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}td:nth-child(2){min-width:230px}td:nth-child(5),td:nth-child(6),td:nth-child(7){min-width:160px}td:first-child{font-weight:700;white-space:nowrap}tbody tr:nth-child(even){background:#f8fafc}.status{display:inline-block;padding:4px 8px;border-radius:5px;background:#e8edf4;font-size:12px;font-weight:600}.active{background:#fff0d4;color:#855000}.done{background:#dcfce7;color:#166534}.fix{background:#dbeafe;color:#1e40af}footer{margin-top:18px;font-size:12px;color:#64748b}@media(max-width:650px){main{padding:15px}h1{font-size:22px}}@media print{@page{size:A3 landscape;margin:12mm}body{background:white;font-size:10px}main{padding:0;max-width:none}.toolbar{display:none}.panel{padding:0;border:0}.scroll{overflow:visible}table{min-width:0}td,th{padding:6px}td:nth-child(n){min-width:0}tr{break-inside:avoid}thead{display:table-header-group}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main><header><div class="eyebrow">TAPWAY / PROJECT DELIVERY</div><h1>Client Feedback &amp; Corrective Action Matrix</h1><h2 id="project"></h2><div class="muted" id="updated"></div></header><section class="stats" id="stats"></section><section class="panel"><h2>Issue register</h2><div class="toolbar"><input id="search" placeholder="Search issues, owners or findings" aria-label="Search issues"><select id="owner" aria-label="Filter by owner"></select><select id="status" aria-label="Filter by status"></select><button id="reset">Reset filters</button><button onclick="window.print()">Print / Save PDF</button></div><div class="muted" id="count"></div><div class="scroll"><table><thead><tr><th>ID</th><th>Client feedback / reported issue</th><th>Assigned FDE</th><th>Status</th><th>Preliminary findings</th><th>Root cause</th><th>Corrective action / Next step</th><th>Target resolution date</th></tr></thead><tbody id="rows"></tbody></table></div></section><footer>Read-only project status register • Contact the Projects team to submit updates. Reported discrepancies are subject to technical validation.</footer></main>
+<script>
+// ===== EDIT ONLY THIS SECTION TO UPDATE THE TRACKER =====
+const project = "Genting – City Terra POC";
+const lastUpdated = "9 December 2026 — Initial issue register";
+const issues = [
+  {
+    "id": "GT-01",
+    "issue": "UI inconsistency – application functionality and data inconsistency",
+    "owner": "Jing Yu",
+    "status": "Under Investigation",
+    "findings": "",
+    "rootCause": "",
+    "action": "",
+    "targetDate": ""
+  },
+  {
+    "id": "GT-02",
+    "issue": "LPR detection and customer search results do not tally",
+    "owner": "Jing Yu",
+    "status": "Under Investigation",
+    "findings": "",
+    "rootCause": "",
+    "action": "",
+    "targetDate": ""
+  },
+  {
+    "id": "GT-03",
+    "issue": "Detected plates are not searchable",
+    "owner": "Jing Yu",
+    "status": "Under Investigation",
+    "findings": "",
+    "rootCause": "",
+    "action": "",
+    "targetDate": ""
+  },
+  {
+    "id": "GT-04",
+    "issue": "Re-ID detection performance deteriorates after the first day",
+    "owner": "E Heng & Finny",
+    "status": "Under Investigation",
+    "findings": "",
+    "rootCause": "",
+    "action": "",
+    "targetDate": ""
+  },
+  {
+    "id": "GT-05",
+    "issue": "Previously detected persons cannot be searched again after the first day",
+    "owner": "E Heng & Finn",
+    "status": "Under Investigation",
+    "findings": "",
+    "rootCause": "",
+    "action": "",
+    "targetDate": ""
+  },
+  {
+    "id": "GT-06",
+    "issue": "Uphill vehicle counting discrepancy of approximately ±3,000, as reported by client",
+    "owner": "Kai Hong",
+    "status": "Under Investigation",
+    "findings": "",
+    "rootCause": "",
+    "action": "",
+    "targetDate": ""
+  },
+  {
+    "id": "GT-07",
+    "issue": "Left and right panel results are inconsistent; right panel displays unfiltered results",
+    "owner": "Jing Yu",
+    "status": "Under Investigation",
+    "findings": "",
+    "rootCause": "",
+    "action": "",
+    "targetDate": ""
+  },
+  {
+    "id": "GT-08",
+    "issue": "Chatbot LPR results do not tally with LPR search results",
+    "owner": "E Heng",
+    "status": "Under Investigation",
+    "findings": "",
+    "rootCause": "",
+    "action": "",
+    "targetDate": ""
+  }
+];
+// ===== END OF EDITABLE SECTION =====
+const statuses=["Pending","Under Investigation","Issue Reproduced","Unable to Reproduce","Fix in Progress","Pending Retest","Internally Validated","On Hold","Closed"];
+const $=id=>document.getElementById(id); $('project').textContent=project; $('updated').textContent='Last updated: '+lastUpdated;
+function option(el,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;el.append(o)}
+option($('owner'),'','All engineers');[...new Set(issues.flatMap(r=>r.owner.split(' & ')))].sort().forEach(v=>option($('owner'),v,v));option($('status'),'','All statuses');[...new Set([...statuses,...issues.map(r=>r.status)])].forEach(v=>option($('status'),v,v));
+const closed=issues.filter(r=>r.status==='Closed').length;const validated=issues.filter(r=>r.status==='Internally Validated').length;
+for(const [label,value] of [['Total issues',issues.length],['Open issues',issues.length-closed],['Under investigation',issues.filter(r=>r.status==='Under Investigation').length],['Internally validated',validated],['Closed',closed],['Closure rate',issues.length?Math.round(closed/issues.length*100)+'%':'0%']]){const d=document.createElement('div');d.className='stat';const l=document.createElement('span');l.className='muted';l.textContent=label;const v=document.createElement('strong');v.textContent=value;d.append(l,v);$('stats').append(d)}
+function render(){const q=$('search').value.toLowerCase();const list=issues.filter(r=>(!$('owner').value||r.owner.split(' & ').includes($('owner').value))&&(!$('status').value||r.status===$('status').value)&&Object.values(r).join(' ').toLowerCase().includes(q));$('rows').replaceChildren();$('count').textContent=`Showing ${list.length} of ${issues.length} issues`;for(const r of list){const tr=document.createElement('tr');for(const k of ['id','issue','owner','status','findings','rootCause','action','targetDate']){const td=document.createElement('td');if(k==='status'){const s=document.createElement('span');s.className='status '+(['Closed','Internally Validated'].includes(r[k])?'done':r[k]==='Under Investigation'?'active':r[k]==='Fix in Progress'?'fix':'');s.textContent=r[k];td.append(s)}else{td.textContent=r[k]||'—'}tr.append(td)}$('rows').append(tr)}if(!list.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=8;td.textContent='No matching issues.';tr.append(td);$('rows').append(tr)}}
+$('search').addEventListener('input',render);$('owner').addEventListener('change',render);$('status').addEventListener('change',render);$('reset').addEventListener('click',()=>{$('search').value=$('owner').value=$('status').value='';render()});render();
+</script></body></html>
