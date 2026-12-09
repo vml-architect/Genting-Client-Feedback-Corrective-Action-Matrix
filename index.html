@@ -34,7 +34,7 @@ const issues = [
     "owner": "Jing Yu",
     "status": "Resolved",
     "findings": "Addressed and confirmed",
-    "rootCause": "ggregated search does not show results",
+    "rootCause": "Aggregated search does not show results",
     "action": "UI bug fixed",
     "targetDate": "10 Dec 2026"
   },
@@ -42,11 +42,11 @@ const issues = [
     "id": "GT-04",
     "issue": "Re-ID detection performance deteriorates after the first day",
     "owner": "E Heng & Finny",
-    "status": "Under Investigation",
-    "findings": "",
-    "rootCause": "Aggregated search does not show results",
-    "action": "",
-    "targetDate": ""
+    "status": "Resolved",
+    "findings": "After checking the backend, the container seems to be down due to stream errors. Errors are logged into the log file, but no further action after that. ",
+    "rootCause": "Streams instability seems to be the root cause of this error",
+    "action": "Adding a watchdog to guard and restart the failing container using deepstream log as trigger. Tested and worked as expected. ",
+    "targetDate": "10 Dec 2026"
   },
   {
     "id": "GT-05",
